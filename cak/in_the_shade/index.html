@@ -32,7 +32,7 @@
 <meta property="og:image" content="https://omnisch.net/cak/in_the_shade/assets_64x~1.png">
 <meta property="og:image" content="https://omnisch.net/cak/in_the_shade/idle.gif">
 <meta property="article:published_time" content="2022-01-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-09-23T08:57:52.654Z">
+<meta property="article:modified_time" content="2026-12-20T01:30:14.048Z">
 <meta property="article:author" content="Omnisch">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://omnisch.net/cak/in_the_shade/title.png">
@@ -120,7 +120,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%B8%E6%88%8F%E6%A6%82%E8%BF%B0"><span class="nav-number">1.</span> <span class="nav-text">游戏概述</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BE%8E%E6%9C%AF%E9%A3%8E%E6%A0%BC"><span class="nav-number">2.</span> <span class="nav-text">美术风格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%B8%E6%88%8F%E6%93%8D%E4%BD%9C"><span class="nav-number">3.</span> <span class="nav-text">游戏操作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B3%E5%8D%A1%E8%AE%BE%E8%AE%A1"><span class="nav-number">4.</span> <span class="nav-text">关卡设计</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%9B%E4%BD%9C%E5%BF%83%E5%BE%97"><span class="nav-number">5.</span> <span class="nav-text">创作心得</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97"><span class="nav-number">6.</span> <span class="nav-text">更新日志</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="nav-number">7.</span> <span class="nav-text">下载地址</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%B8%E6%88%8F%E6%A6%82%E8%BF%B0"><span class="nav-number">1.</span> <span class="nav-text">游戏概述</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BE%8E%E6%9C%AF%E9%A3%8E%E6%A0%BC"><span class="nav-number">2.</span> <span class="nav-text">美术风格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%B8%E6%88%8F%E6%93%8D%E4%BD%9C"><span class="nav-number">3.</span> <span class="nav-text">游戏操作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B3%E5%8D%A1%E8%AE%BE%E8%AE%A1"><span class="nav-number">4.</span> <span class="nav-text">关卡设计</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%9B%E4%BD%9C%E5%BF%83%E5%BE%97"><span class="nav-number">5.</span> <span class="nav-text">创作心得</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="nav-number">6.</span> <span class="nav-text">下载地址</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97"><span class="nav-number">7.</span> <span class="nav-text">更新日志</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -292,6 +292,8 @@
 <p>第三是地图编辑器的制作。本游戏的元素并不复杂，规则也足够简单，但关卡的变化多种多样，玩家完全有能力自己设计关卡。为此首先要实现关卡的文件读写。地图本身由数组存储，读写文件难度不大，只需加或减 48 即可完成从数字到字符的转换。其次要实现玩家在两个地图上的切换。制作组为玩家类设置了指向地图类的指针，切换地图时将该指针链接到当前响应的地图即可。</p>
 <p>另外还有角色的呼吸动画。怎样强调玩家操作的角色的位置呢？除了选用与蓝橙均不相近的绿色做角色的颜色外，为角色设计 Idle 时的呼吸动画，也可以让动起来的角色在静态的地图中十分显眼。但如果把呼吸的动画一帧帧地全部画出来的话，既占用资源，也平添工作量。因此制作组在绘制角色时给图片的宽和高分别乘以 <code>1±sin(f(t))</code>，再对坐标作一些微调，这样宽和高就能随时间的推移此消彼长，实现三角函数型的循环。</p>
 <p><figure><img src="/cak/in_the_shade/idle.gif" alt="史莱姆的呼吸动画（不太无缝循环）"><figcaption>史莱姆的呼吸动画（不太无缝循环）</figcaption></figure></p>
+<h2 id="下载地址">下载地址</h2>
+<p><a target="_blank" rel="noopener" href="https://media.omnisch.net/demo/Shade_v0.31_setup.msi">In the Shade v0.31 安装包下载地址</a></p>
 <h2 id="更新日志">更新日志</h2>
 <p>2022.1.15</p>
 <ul>
@@ -418,8 +420,6 @@
 <li>玩家呼吸动画</li>
 <li><code>M</code> 键音乐开关</li>
 </ul>
-<h2 id="下载地址">下载地址</h2>
-<p><a target="_blank" rel="noopener" href="https://media.omnisch.net/demo/Shade_v0.31_setup.msi">In the Shade v0.31 安装包下载地址</a></p>
 
     </div>
 
